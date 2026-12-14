@@ -24,9 +24,10 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 1, 2, 3, 4, 5, 6 (0,36–0,58 m/s); lệch hình chiếu 0,6–3,4 px trên cam01/cam03/cam05
+- Xe chạy track: 7, 8, 9, 10 (6,8–13,4 m/s); lệch hình chiếu 0,3–3,0 px
+- Nhân chứng đang bất đồng (nếu có): không. Cả 3 nhân chứng đồng ý ở frame 0 — mọi độ lệch ≤ 3,4 px,
+  dưới ngưỡng 0,5° ≈ 9 px, và xe chạy không lệch nhiều hơn xe đỗ
 
 ## Cá nhân
 
