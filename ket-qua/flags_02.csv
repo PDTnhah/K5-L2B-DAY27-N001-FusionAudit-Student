@@ -1,2 +1,2 @@
 seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
-sequence_02,label,,7,0,14,overlap,BEV IoU max 0.52 voi track 9,,
+sequence_02,label,,7,0,14,overlap,BEV IoU max 0.52 voi track 9,yes,yes
