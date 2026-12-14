@@ -7,7 +7,9 @@ size_cv: 0.05           # lý do: 37/41 track size_cv = 0, 2 track 0,021 (seq03 
 yaw_jump_deg: 120       # lý do: 40/41 track max_yaw_jump = 0°, 1 track 180° (seq03 t2); 120° nằm giữa, không nhạy với nhiễu góc nhỏ
 v_max_car_ms: 30        # lý do: xe nhanh nhất 13,36 m/s (seq01 t10); 30 m/s ≈ 2,2 lần max, cao hơn là nhảy vị trí / đổi ID chứ không phải xe thật
 no_support_frames: 3    # lý do: track bình thường đủ 20 frame; seq04 t90 chỉ 8 frame và không có residual; 3 frame liên tiếp thiếu điểm LiDAR đủ để nghi box ma
+overlap_iou: 0.05       # lý do: (nhánh B) hai xe không thể chiếm cùng chỗ; trên seq01–04 chỉ 3/190 cặp track từng có BEV IoU > 0 (max 0,36 / 0,52 / 0,95), còn lại đều = 0; 0,05 ≈ chồng ~0,4 m thân xe, trên nhiễu
+overlap_frames: 2       # lý do: (nhánh B) 3 cặp chồng kéo dài 9–20 frame; cần ≥ 2 frame liên tiếp để bỏ qua chạm nhau 1 frame do nhiễu vị trí
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, overlap]
