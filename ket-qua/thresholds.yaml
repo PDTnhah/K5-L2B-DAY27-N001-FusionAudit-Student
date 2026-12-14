@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: lỗi calibration là bước nhảy rồi giữ; cần 3 frame liên tiếp để loại nhiễu 1-2 frame (residual p95 chỉ 4.9 px)
+moving_px: 6.0          # lý do: chênh residual chạy-đỗ chỉ 0.1-0.8 px ở cả 4 seq, residual p95 = 4.9 px; 6 px nằm trên mức nhiễu và dưới 9 px (0.5 độ calib)
+moving_speed_ms: 3.0    # lý do: 25 track <= 0.75 m/s (nhiễu xe đỗ), 16 track >= 6.77 m/s; 3.0 nằm giữa khoảng trống 0.75-6.77
+size_cv: 0.05           # lý do: 38/41 track = 0, 2 track 0.021, 1 track 0.111; luật cờ khi lệch > 2x0.05 = 10%, tách được track 0.111
+yaw_jump_deg: 90        # lý do: 40/41 track max_yaw_jump = 0 độ, 1 track 180 độ (lật hướng); 90 nằm giữa
+v_max_car_ms: 50        # lý do: speed_ms lớn nhất 13.36 m/s (~48 km/h); 50 gấp ~3.7 lần, nhầm ID cho tốc độ nhảy vọt vượt xa mức này
+no_support_frames: 3    # lý do: box mất điểm 1-2 frame có thể do che khuất; ma/rỗng thật kéo dài, cần >= 3 frame liên tiếp
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
