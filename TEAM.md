@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): N001
+- Lớp / Level: L2B
+- Nhánh thực hiện: A (chỉ chỉnh ngưỡng trong `thresholds.yaml`)
+- Repo nhóm: `K5-L2B-DAY27-N001-FusionAudit`
 
 ## Thành viên
 

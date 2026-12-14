@@ -1,0 +1,5 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,0,9,cam05,P3,moving_only bao 9.7 px (xe chay t9 11.6 px),xe chay lech 9.6-18.4 px (median ~15) con xe do khop 0.8-4.4 px
+sequence_03,6,2,lidar,P3,yaw_flip frame 6-9,huong xe lat 180 do giua frame 6 va 7 - dung
+sequence_03,11,4,lidar,P3,implied_speed 84 m/s,hop nhay sang xe khac o frame 12 - ID swap - dung
+sequence_03,11,6,lidar,P3,implied_speed 84 m/s,hop nhay sang xe khac o frame 12 - ID swap - dung
