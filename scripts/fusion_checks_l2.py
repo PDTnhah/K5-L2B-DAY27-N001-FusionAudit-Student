@@ -22,7 +22,7 @@ from day27_geometry import points_in_box, project_box, read_pcd_xyz, velo_to_cam
 DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
-    "min_points": 10, "match_gate_px": 120,
+    "min_points": 10, "match_gate_px": 120, "overlap_iou": 0.05, "overlap_frames": 2,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -201,6 +201,73 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+def bev_corners(row):
+    """Four bird's-eye-view corners (x, y) of a cuboid, counter-clockwise."""
+    c, s = math.cos(row["yaw"]), math.sin(row["yaw"])
+    hl, hw = row["l"] / 2, row["w"] / 2
+    return [(row["x"] + dx * c - dy * s, row["y"] + dx * s + dy * c)
+            for dx, dy in ((hl, hw), (-hl, hw), (-hl, -hw), (hl, -hw))]
+
+
+def polygon_area(poly):
+    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def clip_polygon(subject, clipper):
+    """Sutherland-Hodgman: part of convex `subject` inside convex counter-clockwise `clipper`."""
+    def inside(p, a, b):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0
+
+    def cross_point(p, q, a, b):
+        dx1, dy1, dx2, dy2 = q[0] - p[0], q[1] - p[1], b[0] - a[0], b[1] - a[1]
+        den = dx1 * dy2 - dy1 * dx2
+        t = ((a[0] - p[0]) * dy2 - (a[1] - p[1]) * dx2) / den if den else 0.0
+        return (p[0] + t * dx1, p[1] + t * dy1)
+
+    out = subject
+    for a, b in zip(clipper, clipper[1:] + clipper[:1]):
+        if not out:
+            break
+        src, out = out, []
+        for p, q in zip(src, src[1:] + src[:1]):
+            if inside(q, a, b):
+                if not inside(p, a, b):
+                    out.append(cross_point(p, q, a, b))
+                out.append(q)
+            elif inside(p, a, b):
+                out.append(cross_point(p, q, a, b))
+    return out
+
+
+def bev_iou(a, b):
+    """Bird's-eye-view IoU of two cuboids (yaw-aware)."""
+    pa, pb = bev_corners(a), bev_corners(b)
+    inter = clip_polygon(pa, pb)
+    inter_area = polygon_area(inter) if len(inter) >= 3 else 0.0
+    union = polygon_area(pa) + polygon_area(pb) - inter_area
+    return inter_area / union if union > 0 else 0.0
+
+
+@rule("overlap")
+def overlap(ctx):
+    """Two tracks whose cuboids overlap seen from above: two cars cannot share space (duplicate box / ghost)."""
+    th, out, pairs = ctx["th"], [], {}
+    for frame in ctx["labels"]:
+        objs = sorted(frame["objects"], key=lambda o: o["track_id"])
+        for i, a in enumerate(objs):
+            for b in objs[i + 1:]:
+                if math.hypot(a["x"] - b["x"], a["y"] - b["y"]) > (a["l"] + b["l"]) / 2 + 1:
+                    continue  # too far apart to touch
+                iou = bev_iou(a, b)
+                if iou > th["overlap_iou"]:
+                    pairs.setdefault((a["track_id"], b["track_id"]), {})[frame["frame"]] = iou
+    for (ta, tb), ious in sorted(pairs.items()):
+        for start, end in runs(ious, th["overlap_frames"]):
+            worst = max(ious[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "label", "overlap", f"BEV IoU max {worst:.2f} voi track {tb}", "", ta, start, end))
     return out
 
 
