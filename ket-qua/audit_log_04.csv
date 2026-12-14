@@ -1,5 +1,0 @@
-seq,frame,track_id,cam,reviewer,reason,finding
-sequence_04,0,5,cam01,P4,Kiểm cờ size_plausible của track 5,Track 5 có cuboid dài 9.50 m và vượt quá chiều dài thực tế của xe.
-sequence_04,4,90,cam01,P4,Kiểm cờ no_support của track 90 ở frame đầu đoạn bị báo,Không thấy điểm LiDAR nào bên trong cuboid của track 90 ở frame 4.
-sequence_04,0,8,cam01,P4,Kiểm cờ overlap của track 8 với track 10,Cuboid của track 8 và track 10 cùng bao một vật thể.
-sequence_04,0,10,cam01,P4,Đối chiếu track 10 với track 8 để xác nhận cờ overlap,Cuboid của track 10 và track 8 cùng bao một vật thể.

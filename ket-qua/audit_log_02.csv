@@ -1,3 +1,0 @@
-seq,frame,track_id,cam,reviewer,reason,finding
-sequence_02,0,7,cam01,P2,"xác nhận cờ overlap t7-t9 (BEV IoU 0.52, frame 0-14); frame chồng nhiều nhất","có hai đám điểm LiDAR riêng nhưng cuboid t7 và t9 chồng phần đầu/đuôi; theo labels tâm hai box chỉ cách 1,28 m trong khi xe dài ~4,5 m -> cuboid đặt/kích thước sai (LBL), không phải box trùng"
-sequence_02,17,7,cam01,P2,"kiểm frame kết thúc của cờ overlap t7-t9","frame 17 hai cuboid bắt đầu tách; khớp script (IoU > 0,05 đến frame 14, còn chạm nhẹ đến frame 17)"

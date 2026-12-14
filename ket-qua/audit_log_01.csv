@@ -1,8 +1,0 @@
-﻿seq,frame,track_id,cam,reviewer,reason,finding
-sequence_01,7,2,cam03,P1,calib_step cam03: frame đối chứng trước bước nhảy,"Khớp: t2 (đỗ) hình chiếu x 1037-1257 so với xe trong ảnh 1039-1253, lệch ~1-2 px; t5 (đỗ) lệch ~4 px; t9 (chạy 6.8 m/s) khớp mép trái 1586"
-sequence_01,8,2,cam03,P1,calib_step cam03 f8-19 1.10 deg: xe đỗ,"Xe t2 trong ảnh đứng yên (mép trái 1039 ở cả f7 và f8) nhưng hình chiếu dịch trái về 1021: lệch ~16-18 px; t5 (đỗ) lệch ~23 px; bước nhảy xuất hiện đúng từ f8 -> calibration cam03 (SNS), cờ đúng"
-sequence_01,8,9,cam03,P1,calib_step cam03: xe chạy cùng frame,"t9 (chạy 6.8 m/s) lệch trái ~21-26 px, cùng hướng và cùng cỡ với xe đỗ (16-23 px), không tăng theo tốc độ -> calibration, không phải đồng bộ; 1.10 deg ~ 19 px khớp số đo"
-sequence_01,9,3,lidar,P1,size_drift t3: frame trước cờ,"Box dài 4.35 m; đám điểm LiDAR của xe trải x 16.6-20.9 (~4.3 m), 212 điểm trong box -> khớp"
-sequence_01,10,3,lidar,P1,size_drift t3 f10-19 25%,"Box dài 5.44 m (+25%) tâm giữ nguyên, nhưng đám điểm vẫn x 16.6-20.9 (~4.3 m) -> box thừa ~1.1 m, kích thước trôi do người gán nhãn (LBL), cờ đúng"
-sequence_01,13,8,cam01,P1,overlap t8/t10 f13-19 IoU 0.36,"t8 (x 3.6) và t10 (x 7.1) cùng làn y 1.8, tâm cách 3.5 m < chiều dài 4.2 m; ảnh cam01 có 2 vật thể chồng nhau khớp 2 box; mỗi box có 227-311 điểm LiDAR"
-sequence_01,19,10,lidar,P1,overlap t8/t10: frame IoU lớn nhất,"Tâm cách 1.9 m; đám điểm trong làn liền một khối x -5.0..1.2 (728 điểm) đúng bằng hợp 2 box -> nhãn khớp dữ liệu cảm biến, không phải lỗi gán nhãn (cảnh mô phỏng 2 xe xuyên nhau), cờ sai về mặt annotation"
